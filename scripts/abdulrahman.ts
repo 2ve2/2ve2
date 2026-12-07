@@ -32,7 +32,7 @@ const ABOUT: Row[] = [
   ["AI", "Agents · RAG · LLMs · Automation"],
   ["Infra", "Docker · Cloudflare · Vercel · Linux"],
   ["Open to", "Freelance · Internships · Open Source"],
-  ["OS", "NixOS"],
+  ["OS", "NixOS btw"],
   ["Editor", "VS Code"],
 ];
 
@@ -241,8 +241,7 @@ function render(name: keyof typeof THEMES, stats: Stats) {
   const top = y + 50;
 
   // left: about
-  const left = column(x, top, 84, `<tspan fill="${c.green}">${USER}</tspan><tspan fill="${c.text}">@</tspan><tspan fill="${c.blue}">${HOST}</tspan>`,
-    ABOUT, t0, c, c.text);
+  const left = column(x, top, 84, `${USER}@${HOST}`, ABOUT, t0, c, c.green);
   els.push(...left.els);
 
   // right: github
