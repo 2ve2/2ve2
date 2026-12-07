@@ -69,8 +69,8 @@ query($login: String!) {
       restrictedContributionsCount
       totalPullRequestReviewContributions
     }
+    allRepos: repositories(ownerAffiliations: OWNER) { totalCount }
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
-      totalCount
       nodes {
         stargazerCount
         languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
@@ -106,7 +106,7 @@ async function fetchStats(): Promise<Stats> {
   const cc = u.contributionsCollection;
   return {
     createdAt: new Date(u.createdAt),
-    repos: u.repositories.totalCount,
+    repos: u.allRepos.totalCount, // every repo you own: public + private (with PROFILE_TOKEN) + forks
     stars,
     followers: u.followers.totalCount,
     commits: cc.totalCommitContributions + cc.restrictedContributionsCount,
